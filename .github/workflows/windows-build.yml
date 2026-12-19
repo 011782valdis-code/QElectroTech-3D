@@ -579,7 +579,8 @@ jobs:
   publish-nightly-assets:
     needs: [build-windows-qt6]
     runs-on: ubuntu-latest
-    if: github.event_name != 'pull_request'
+    # Do not publish a nightly release from this experimental fork.
+    if: github.repository == 'qelectrotech/qelectrotech-source-mirror' && github.event_name != 'pull_request'
     permissions:
       contents: write
     env:
