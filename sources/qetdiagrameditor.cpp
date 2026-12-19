@@ -189,6 +189,7 @@
 #include <QFileDialog>
 #include <QSpinBox>
 #include <QDockWidget>
+#include "qet3dpreview.h"
 #include <QJsonObject>
 #include <QTime>
 #include <QStatusBar>
@@ -376,6 +377,18 @@ QETDiagramEditor::QETDiagramEditor(const QStringList &files, QWidget *parent) :
 	setUpActions();
 	setUpToolBar();
 	setUpMenu();
+
+	// Experimental, independent of the folio and project file format.
+	auto *preview3dDock = new QDockWidget(tr("3D Preview"), this);
+	preview3dDock->setObjectName(QStringLiteral("qet_3d_preview_dock"));
+	preview3dDock->setAllowedAreas(Qt::LeftDockWidgetArea | Qt::RightDockWidgetArea | Qt::BottomDockWidgetArea);
+	preview3dDock->setWidget(new QetPreview3D::Preview(preview3dDock));
+	addDockWidget(Qt::RightDockWidgetArea, preview3dDock);
+	preview3dDock->hide();
+	if (auto *displayMenu = findChild<QMenu *>(QStringLiteral("display_menu"))) {
+		displayMenu->addSeparator();
+		displayMenu->addAction(preview3dDock->toggleViewAction());
+	}
 
 	tabifyDockWidget(qdw_undo, qdw_pa);
 
